@@ -79,7 +79,10 @@ function OrbitingSystem() {
 
       <points>
         <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[particles, 3]} />
+          <bufferAttribute
+            attach="attributes-position"
+            args={[particles, 3]}
+          />
         </bufferGeometry>
         <pointsMaterial color="#a5f3fc" size={0.025} sizeAttenuation transparent opacity={0.65} />
       </points>

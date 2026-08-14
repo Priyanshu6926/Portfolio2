@@ -11,12 +11,13 @@ export default function ContactSection() {
   const [statusMessage, setStatusMessage] = useState('');
   const [statusType, setStatusType] = useState<'success' | 'error' | ''>('');
   
-  // Basic validation state
   const [errors, setErrors] = useState({
     user_name: '',
     user_email: '',
+    subject: '',
     message: ''
   });
+  const [messageLength, setMessageLength] = useState(0);
 
   const validateForm = () => {
     if (!formRef.current) return false;
@@ -26,7 +27,7 @@ export default function ContactSection() {
     const message = formData.get('message') as string;
     
     let isValid = true;
-    const newErrors = { user_name: '', user_email: '', message: '' };
+    const newErrors = { user_name: '', user_email: '', subject: '', message: '' };
 
     if (!name.trim()) {
       newErrors.user_name = 'Name is required';
@@ -41,6 +42,9 @@ export default function ContactSection() {
     }
     if (!message.trim()) {
       newErrors.message = 'Message is required';
+      isValid = false;
+    } else if (message.trim().length < 10) {
+      newErrors.message = 'Please write at least 10 characters';
       isValid = false;
     }
 
@@ -57,15 +61,20 @@ export default function ContactSection() {
     setStatusMessage('');
     setStatusType('');
 
-    emailjs.sendForm('service_081iz1c', 'template_cxomd3r', formRef.current, 'H1PCakZ2KrkjZx87G')
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_081iz1c';
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_cxomd3r';
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'H1PCakZ2KrkjZx87G';
+
+    emailjs.sendForm(serviceId, templateId, formRef.current, publicKey)
       .then(() => {
-        setStatusMessage('Message sent successfully! I will get back to you soon.');
+        setStatusMessage('Message sent successfully! I will get back to you within 24 hours.');
         setStatusType('success');
         formRef.current?.reset();
-        setErrors({ user_name: '', user_email: '', message: '' });
+        setMessageLength(0);
+        setErrors({ user_name: '', user_email: '', subject: '', message: '' });
       })
       .catch((error) => {
-        setStatusMessage('Failed to send the message. Please try again or email me.');
+        setStatusMessage('Failed to send the message. Please reach out directly via email or phone.');
         setStatusType('error');
         console.error('EmailJS error:', error);
       })
@@ -166,38 +175,54 @@ export default function ContactSection() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <form ref={formRef} onSubmit={sendEmail} className="space-y-6" noValidate>
+            <form ref={formRef} onSubmit={sendEmail} className="space-y-5" noValidate>
               <div>
-                <label htmlFor="user_name" className="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                <label htmlFor="user_name" className="block text-sm font-medium text-gray-300 mb-2">Name *</label>
                 <input
                   type="text"
                   name="user_name"
                   id="user_name"
-                  placeholder="Your Name"
+                  placeholder="e.g. Alex Johnson"
                   className={`w-full bg-white/5 border ${errors.user_name ? 'border-red-500/50' : 'border-white/10'} rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all`}
                 />
                 {errors.user_name && <p className="mt-1 text-xs text-red-400 flex items-center gap-1"><AlertCircle className="w-3 h-3" /> {errors.user_name}</p>}
               </div>
 
               <div>
-                <label htmlFor="user_email" className="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                <label htmlFor="user_email" className="block text-sm font-medium text-gray-300 mb-2">Email Address *</label>
                 <input
                   type="email"
                   name="user_email"
                   id="user_email"
-                  placeholder="Your Email Address"
+                  placeholder="alex@company.com"
                   className={`w-full bg-white/5 border ${errors.user_email ? 'border-red-500/50' : 'border-white/10'} rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all`}
                 />
                 {errors.user_email && <p className="mt-1 text-xs text-red-400 flex items-center gap-1"><AlertCircle className="w-3 h-3" /> {errors.user_email}</p>}
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-2">Subject / Opportunity</label>
+                <input
+                  type="text"
+                  name="subject"
+                  id="subject"
+                  placeholder="Software Dev Internship / Freelance / Question"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                />
+              </div>
+
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <label htmlFor="message" className="block text-sm font-medium text-gray-300">Message *</label>
+                  <span className="text-xs text-gray-500 font-mono">{messageLength}/1000</span>
+                </div>
                 <textarea
                   name="message"
                   id="message"
-                  rows={5}
-                  placeholder="Tell me about the role, project, or opportunity"
+                  rows={4}
+                  maxLength={1000}
+                  onChange={(e) => setMessageLength(e.target.value.length)}
+                  placeholder="Tell me about the role, project, tech requirements, or timing..."
                   className={`w-full bg-white/5 border ${errors.message ? 'border-red-500/50' : 'border-white/10'} rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all resize-none`}
                 />
                 {errors.message && <p className="mt-1 text-xs text-red-400 flex items-center gap-1"><AlertCircle className="w-3 h-3" /> {errors.message}</p>}
@@ -217,12 +242,17 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={isSending}
-                className="w-full py-4 px-8 bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 rounded-xl text-white font-bold text-lg flex items-center justify-center gap-2 transition-all transform hover:scale-[1.02] active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none shadow-[0_0_20px_rgba(99,102,241,0.3)]"
+                className="w-full py-4 px-8 bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 rounded-xl text-white font-bold text-base flex items-center justify-center gap-2 transition-all transform hover:scale-[1.01] active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none shadow-[0_0_20px_rgba(99,102,241,0.3)] cursor-pointer"
               >
-                {isSending ? 'Sending...' : (
+                {isSending ? (
+                  <span className="flex items-center gap-2">
+                    <span className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
+                    Sending Message...
+                  </span>
+                ) : (
                   <>
                     Send Message
-                    <Send className="w-5 h-5" />
+                    <Send className="w-4 h-4" />
                   </>
                 )}
               </button>

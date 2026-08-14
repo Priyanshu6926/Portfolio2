@@ -47,9 +47,9 @@ export default function ScrollyCanvas() {
     };
 
     const canLoadWhenIdle = typeof window.requestIdleCallback === 'function';
-    const idleCallback = canLoadWhenIdle ? window.requestIdleCallback(loadRemainingFrames, { timeout: 1200 }) : undefined;
-    const timeout = canLoadWhenIdle ? undefined : window.setTimeout(loadRemainingFrames, 250);
-    const heroFallback = window.setTimeout(() => setIsHeroReady(true), 3500);
+    const idleCallback = canLoadWhenIdle ? window.requestIdleCallback(loadRemainingFrames, { timeout: 1000 }) : undefined;
+    const timeout = canLoadWhenIdle ? undefined : window.setTimeout(loadRemainingFrames, 200);
+    const heroFallback = window.setTimeout(() => setIsHeroReady(true), 1500);
 
     return () => {
       if (idleCallback) window.cancelIdleCallback?.(idleCallback);
@@ -271,14 +271,34 @@ function Overlay({ progress }: { progress: MotionValue<number> }) {
         {/* Section 1 */}
         <motion.div
           style={{ opacity: opacity1, y: y1, scale: scale1, filter: blur1 }}
-          className="absolute inset-x-0 top-[50%] sm:top-[52%] text-center text-white"
+          className="absolute inset-x-0 top-[42%] sm:top-[45%] text-center text-white flex flex-col items-center"
         >
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter mb-4 italic text-white/85 drop-shadow-[0_8px_28px_rgba(0,0,0,0.75)]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-xs font-mono text-cyan-300 uppercase tracking-widest mb-4 backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            Software Development Intern & Full-Stack Builder
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-4 italic text-white/90 drop-shadow-[0_8px_28px_rgba(0,0,0,0.85)]">
             PRIYANSHU SHINGOLE
           </h1>
-          <p className="text-base sm:text-xl md:text-3xl font-light tracking-[0.22em] text-white/55 uppercase">
-            Full-Stack Developer | Open to Internships
+          <p className="text-sm sm:text-lg md:text-2xl font-light tracking-[0.2em] text-white/70 uppercase max-w-3xl mx-auto mb-6">
+            B.Tech IT Student (KJ Somaiya) • Web Intern @ Bluestock Fintech
           </p>
+
+          <div className="pointer-events-auto flex items-center gap-3 mt-2">
+            <a
+              href="#projects"
+              className="px-6 py-2.5 rounded-full bg-white text-black font-bold text-xs sm:text-sm hover:bg-cyan-200 transition-all shadow-[0_0_25px_rgba(255,255,255,0.2)]"
+            >
+              View Featured Projects ↓
+            </a>
+            <a
+              href="#contact"
+              className="px-6 py-2.5 rounded-full bg-white/10 text-white font-semibold text-xs sm:text-sm border border-white/20 hover:bg-white/20 backdrop-blur-md transition-all"
+            >
+              Get In Touch
+            </a>
+          </div>
         </motion.div>
 
         {/* Section 2 */}
@@ -314,20 +334,28 @@ function Overlay({ progress }: { progress: MotionValue<number> }) {
           <h2 className="text-3xl sm:text-5xl md:text-7xl font-black tracking-tighter max-w-xl">
             React. <br />
             Node. <br />
-            Firebase.
+            Next.js.
           </h2>
         </motion.div>
 
         {/* Section 5 */}
         <motion.div
           style={{ opacity: opacity5, x: x5, scale: scale5, filter: blur5 }}
-          className="absolute right-4 md:right-32 top-[50%] text-right text-white"
+          className="absolute right-4 md:right-32 top-[48%] text-right text-white"
         >
-          <h2 className="text-5xl sm:text-7xl md:text-[8rem] font-black tracking-tighter drop-shadow-2xl bg-clip-text text-transparent bg-gradient-to-b from-white to-white/10 leading-[0.8] mb-8">
+          <h2 className="text-5xl sm:text-7xl md:text-[8rem] font-black tracking-tighter drop-shadow-2xl bg-clip-text text-transparent bg-gradient-to-b from-white to-white/10 leading-[0.8] mb-6">
             INTERN <br />
             READY.
           </h2>
-          <p className="text-gray-500 font-mono text-sm tracking-widest uppercase">Available for software development internship roles.</p>
+          <p className="text-gray-400 font-mono text-sm tracking-widest uppercase mb-4">Available for Software Engineering Internship Opportunities.</p>
+          <div className="pointer-events-auto flex justify-end gap-3">
+            <a
+              href="#contact"
+              className="inline-block px-6 py-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-bold text-xs sm:text-sm shadow-[0_0_25px_rgba(99,102,241,0.4)]"
+            >
+              Let&apos;s Talk →
+            </a>
+          </div>
         </motion.div>
 
       </div>

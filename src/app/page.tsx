@@ -6,10 +6,12 @@ import SkillsSection from "@/components/SkillsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
+import FooterSection from "@/components/FooterSection";
+import ScrollToTop from "@/components/ScrollToTop";
 
 export default function Home() {
   return (
-    <main className="bg-black min-h-screen font-sans selection:bg-white selection:text-black">
+    <main className="bg-black min-h-screen font-sans selection:bg-cyan-400 selection:text-black relative">
       <ScrollyCanvas />
       <Projects />
       <PortfolioLab3D />
@@ -18,6 +20,9 @@ export default function Home() {
       <ExperienceSection />
       <EducationSection />
       <ContactSection />
+      <FooterSection />
+      <ScrollToTop />
     </main>
   );
 }
+

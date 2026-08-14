@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useMemo } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { useTexture, Float, ContactShadows, Environment, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
@@ -9,14 +9,19 @@ function CardMesh() {
   const meshRef = useRef<THREE.Mesh>(null);
 
   // Load textures
-  const [frontTexture, backTexture] = useTexture([
+  const [frontTexture, rawBackTexture] = useTexture([
     '/id-front.png',
     '/id-back.png'
   ]);
   
-  // To ensure the back texture isn't flipped horizontally
-  backTexture.center.set(0.5, 0.5);
-  backTexture.rotation = Math.PI;
+  const backTexture = useMemo(() => {
+    if (!rawBackTexture) return rawBackTexture;
+    const tex = rawBackTexture.clone();
+    tex.center.set(0.5, 0.5);
+    tex.rotation = Math.PI;
+    tex.needsUpdate = true;
+    return tex;
+  }, [rawBackTexture]);
 
   return (
     <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>

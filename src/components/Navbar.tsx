@@ -1,13 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FileText, Menu, X, ArrowUpRight } from 'lucide-react';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Work', href: '#work' },
   { label: 'Projects', href: '#projects' },
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Experience', href: '#work' },
+  { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -16,10 +19,31 @@ const resumeUrl = 'https://drive.google.com/file/d/1MXysnfeXaoGJmDDMhg_mMt10Zwdu
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 30);
+
+      // Simple active section detection
+      const sections = ['home', 'projects', 'lab', 'about', 'skills', 'work', 'education', 'contact'];
+      const scrollPos = window.scrollY + 200;
+
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            setActiveSection(section === 'lab' ? 'projects' : section);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -27,273 +51,158 @@ export default function Navbar() {
     <motion.nav
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 100,
-        transition: 'background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease',
-        background: scrolled
-          ? 'rgba(8, 8, 12, 0.72)'
-          : 'transparent',
-        backdropFilter: scrolled ? 'blur(18px) saturate(160%)' : 'blur(0px)',
-        WebkitBackdropFilter: scrolled ? 'blur(18px) saturate(160%)' : 'blur(0px)',
-        borderBottom: scrolled ? '1px solid rgba(255,255,255,0.07)' : '1px solid transparent',
-        boxShadow: scrolled ? '0 4px 40px rgba(0,0,0,0.35)' : 'none',
-      }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#030712]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)]'
+          : 'bg-transparent border-b border-transparent'
+      }`}
     >
-      <div
-        style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          padding: '0 2rem',
-          height: '68px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
-          {/* Logo / Name */}
-          <motion.a
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
+        
+        {/* Left: Brand + Available Badge */}
+        <div className="flex items-center gap-4">
+          <a
             href="#home"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-            style={{
-              fontFamily: 'var(--font-geist-sans), sans-serif',
-              fontWeight: 800,
-              fontSize: '1.25rem',
-              letterSpacing: '-0.03em',
-              color: '#ffffff',
-              textDecoration: 'none',
-              background: 'linear-gradient(135deg, #ffffff 30%, #a78bfa 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
+            className="flex items-center gap-2 font-black text-xl tracking-tight text-white focus:outline-none"
           >
-            PS
-          </motion.a>
+            <span className="h-9 w-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white font-black text-sm shadow-[0_0_15px_rgba(99,102,241,0.5)]">
+              PS
+            </span>
+            <span className="hidden sm:inline font-bold text-sm tracking-wide text-gray-200">
+              Priyanshu<span className="text-cyan-400">.</span>
+            </span>
+          </a>
 
-          {/* Left-aligned Resume Link */}
-          <div className="nav-resume-desktop">
-            <NavLink href={resumeUrl} label="Resume" external />
+          {/* Open to Work Badge */}
+          <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 font-medium">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Available for Internships
           </div>
         </div>
 
-        {/* Desktop Links */}
-        <ul
-          style={{
-            display: 'flex',
-            gap: '2.5rem',
-            listStyle: 'none',
-            margin: 0,
-            padding: 0,
-          }}
-          className="nav-links-desktop"
-        >
-          {navLinks.map((link, i) => (
-            <motion.li
-              key={link.label}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 + i * 0.08, duration: 0.5, ease: 'easeOut' }}
-            >
-              <NavLink href={link.href} label={link.label} />
-            </motion.li>
-          ))}
+        {/* Center: Desktop Navigation */}
+        <ul className="hidden md:flex items-center gap-1 lg:gap-2 list-none m-0 p-1.5 rounded-full bg-white/[0.03] border border-white/10 backdrop-blur-md">
+          {navLinks.map((link) => {
+            const sectionId = link.href.replace('#', '');
+            const isActive = activeSection === sectionId;
+            return (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? 'text-white'
+                      : 'text-gray-400 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavTab"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-500/25 to-cyan-500/25 border border-cyan-400/40 -z-10 shadow-[0_0_15px_rgba(34,211,238,0.25)]"
+                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                    />
+                  )}
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
-        {/* CTA Button */}
-        <motion.a
-          href="mailto:priyanshushingole@gmail.com"
-          whileHover={{ scale: 1.06, boxShadow: '0 0 28px rgba(167,139,250,0.45)' }}
-          whileTap={{ scale: 0.96 }}
-          style={{
-            padding: '0.5rem 1.4rem',
-            borderRadius: '100px',
-            border: '1.5px solid rgba(167,139,250,0.5)',
-            background: 'rgba(167,139,250,0.1)',
-            color: '#c4b5fd',
-            fontSize: '0.875rem',
-            fontWeight: 600,
-            letterSpacing: '0.01em',
-            textDecoration: 'none',
-            transition: 'all 0.25s ease',
-            cursor: 'pointer',
-          }}
-          className="nav-cta"
-        >
-          Hire Me
-        </motion.a>
+        {/* Right: Actions (Resume + Hire Me) */}
+        <div className="hidden sm:flex items-center gap-3">
+          <a
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-200"
+          >
+            <FileText className="w-3.5 h-3.5 text-cyan-400" />
+            Resume
+            <ArrowUpRight className="w-3 h-3 opacity-60" />
+          </a>
 
-        {/* Mobile Hamburger */}
+          <a
+            href="#contact"
+            className="px-4 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-indigo-500 to-cyan-500 text-white hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(99,102,241,0.4)]"
+          >
+            Hire Me
+          </a>
+        </div>
+
+        {/* Mobile Hamburger Button */}
         <button
-          onClick={() => setMenuOpen((p) => !p)}
-          aria-label="Toggle menu"
-          className="nav-hamburger"
-          style={{
-            display: 'none',
-            flexDirection: 'column',
-            gap: '5px',
-            background: 'none',
-            border: 'none',
-            cursor: 'pointer',
-            padding: '4px',
-          }}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle Navigation Menu"
+          className="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:text-white focus:outline-none"
         >
-          {[0, 1, 2].map((i) => (
-            <motion.span
-              key={i}
-              animate={
-                menuOpen
-                  ? i === 0
-                    ? { rotate: 45, y: 7 }
-                    : i === 1
-                      ? { opacity: 0 }
-                      : { rotate: -45, y: -7 }
-                  : { rotate: 0, y: 0, opacity: 1 }
-              }
-              style={{
-                display: 'block',
-                width: '22px',
-                height: '2px',
-                borderRadius: '2px',
-                background: '#ffffff',
-              }}
-            />
-          ))}
+          {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Mobile dropdown */}
-      <motion.div
-        initial={false}
-        animate={menuOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        style={{
-          overflow: 'hidden',
-          background: 'rgba(8, 8, 12, 0.92)',
-          backdropFilter: 'blur(20px)',
-          borderTop: '1px solid rgba(255,255,255,0.06)',
-        }}
-        className="nav-mobile-menu"
-      >
-        <ul style={{ listStyle: 'none', margin: 0, padding: '1rem 2rem 1.5rem' }}>
-          {navLinks.map((link) => (
-            <li key={link.label} style={{ padding: '0.65rem 0' }}>
+      {/* Mobile Menu Dropdown */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
+            className="md:hidden border-b border-white/10 bg-[#030712]/95 backdrop-blur-2xl px-6 py-5 overflow-hidden"
+          >
+            <div className="flex items-center gap-2 px-3 py-1.5 mb-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 font-medium w-max">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              Available for Internships
+            </div>
+
+            <ul className="space-y-1 mb-5">
+              {navLinks.map((link) => {
+                const sectionId = link.href.replace('#', '');
+                const isActive = activeSection === sectionId;
+                return (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'bg-indigo-500/20 text-cyan-300 border border-indigo-500/30'
+                          : 'text-gray-300 hover:bg-white/5 hover:text-white'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
               <a
-                href={link.href}
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                style={{
-                  color: 'rgba(255,255,255,0.85)',
-                  textDecoration: 'none',
-                  fontSize: '1.1rem',
-                  fontWeight: 500,
-                  letterSpacing: '-0.01em',
-                }}
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold text-gray-200 bg-white/5 border border-white/10"
               >
-                {link.label}
+                <FileText className="w-3.5 h-3.5 text-cyan-400" />
+                Resume
               </a>
-            </li>
-          ))}
-          <li style={{ padding: '0.65rem 0' }}>
-            <a
-              href={resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-              style={{
-                color: 'rgba(255,255,255,0.85)',
-                textDecoration: 'none',
-                fontSize: '1.1rem',
-                fontWeight: 500,
-                letterSpacing: '-0.01em',
-              }}
-            >
-              Resume
-            </a>
-          </li>
-          <li style={{ paddingTop: '1rem' }}>
-            <a
-              href="mailto:priyanshushingole@gmail.com"
-              style={{
-                display: 'inline-block',
-                padding: '0.55rem 1.4rem',
-                borderRadius: '100px',
-                border: '1.5px solid rgba(167,139,250,0.5)',
-                background: 'rgba(167,139,250,0.12)',
-                color: '#c4b5fd',
-                fontSize: '0.9rem',
-                fontWeight: 600,
-                textDecoration: 'none',
-              }}
-            >
-              Hire Me
-            </a>
-          </li>
-        </ul>
-      </motion.div>
-
-      <style>{`
-        @media (max-width: 768px) {
-          .nav-links-desktop { display: none !important; }
-          .nav-resume-desktop { display: none !important; }
-          .nav-cta { display: none !important; }
-          .nav-hamburger { display: flex !important; }
-        }
-        @media (min-width: 769px) {
-          .nav-mobile-menu { display: none !important; }
-        }
-      `}</style>
+              <a
+                href="#contact"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-center py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-500 to-cyan-500 text-white"
+              >
+                Get in Touch
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.nav>
-  );
-}
-
-function NavLink({ href, label, external }: { href: string; label: string; external?: boolean }) {
-  return (
-    <a
-      href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      style={{
-        position: 'relative',
-        color: 'rgba(255,255,255,0.75)',
-        textDecoration: 'none',
-        fontSize: '0.9rem',
-        fontWeight: 500,
-        letterSpacing: '0.01em',
-        transition: 'color 0.2s ease',
-        paddingBottom: '3px',
-      }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLAnchorElement).style.color = '#ffffff';
-        const line = e.currentTarget.querySelector('.nav-underline') as HTMLSpanElement;
-        if (line) line.style.width = '100%';
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.75)';
-        const line = e.currentTarget.querySelector('.nav-underline') as HTMLSpanElement;
-        if (line) line.style.width = '0%';
-      }}
-    >
-      {label}
-      <span
-        className="nav-underline"
-        style={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          width: '0%',
-          height: '1.5px',
-          borderRadius: '1px',
-          background: 'linear-gradient(90deg, #a78bfa, #60a5fa)',
-          transition: 'width 0.25s ease',
-          display: 'block',
-        }}
-      />
-    </a>
   );
 }
