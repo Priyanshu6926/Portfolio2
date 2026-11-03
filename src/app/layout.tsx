@@ -36,11 +36,20 @@ export const metadata: Metadata = {
     siteName: "Priyanshu Shingole Portfolio",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/projects/creative_portfolio.png",
+        width: 1200,
+        height: 630,
+        alt: "Priyanshu Shingole - Software Engineer Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Priyanshu Shingole | Full-Stack Developer & Software Engineer",
     description: "Full-Stack Developer & B.Tech IT student building web applications with React, Next.js, Node.js, and GenAI. Open for software development internships.",
+    images: ["/projects/creative_portfolio.png"],
   },
 };
 

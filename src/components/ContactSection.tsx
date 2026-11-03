@@ -61,9 +61,16 @@ export default function ContactSection() {
     setStatusMessage('');
     setStatusType('');
 
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_081iz1c';
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_cxomd3r';
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'H1PCakZ2KrkjZx87G';
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || '';
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || '';
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || '';
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatusMessage('Contact service is not configured. Please contact me directly via priyanshushingole@gmail.com.');
+      setStatusType('error');
+      setIsSending(false);
+      return;
+    }
 
     emailjs.sendForm(serviceId, templateId, formRef.current, publicKey)
       .then(() => {

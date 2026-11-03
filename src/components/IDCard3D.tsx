@@ -10,8 +10,8 @@ function CardMesh() {
 
   // Load textures
   const [frontTexture, rawBackTexture] = useTexture([
-    '/id-front.png',
-    '/id-back.png'
+    '/id-front.webp',
+    '/id-back.webp'
   ]);
   
   const backTexture = useMemo(() => {

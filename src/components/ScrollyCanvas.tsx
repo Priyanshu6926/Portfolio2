@@ -33,7 +33,7 @@ export default function ScrollyCanvas() {
       const img = new Image();
       const frameNum = String(index).padStart(3, '0');
       img.decoding = 'async';
-      img.src = `/sequence/frame_${frameNum}_delay-0.066s.png`;
+      img.src = `/sequence/frame_${frameNum}_delay-0.066s.webp`;
       img.onload = () => markFrameReady(index);
       img.onerror = () => markFrameReady(index);
       loadedImages[index] = img;
