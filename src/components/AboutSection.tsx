@@ -119,7 +119,7 @@ export default function AboutSection() {
             
             {/* Stats */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4">
-              <Counter from={0} to={6} text="Shipped Apps" suffix="+" />
+              <Counter from={0} to={8} text="Shipped Apps" suffix="+" />
               <Counter from={0} to={8.8} text="CGPA" suffix="/10" decimals={1} />
               <Counter from={0} to={1} text="Active Internship" suffix="+" />
               <Counter from={0} to={12} text="Core Stacks" suffix="+" />

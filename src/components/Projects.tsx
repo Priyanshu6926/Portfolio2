@@ -22,10 +22,75 @@ interface Project {
 const projects: Project[] = [
   {
     id: 1,
+    title: 'RailRadar24 — Live Railways Intelligence',
+    category: 'Next.js 16 / React 19 / MapLibre GL',
+    filterTag: 'fullstack',
+    image: '/projects/railradar24.webp',
+    summary: 'High-performance real-time Indian Railways tracking platform converting live timetable & telemetry feeds into vector map navigation, SRTM 30m elevation profiles, and delay analytics.',
+    highlights: [
+      'Engineered real-time train interpolation along route polylines using WGS84 Haversine & bearing calculations',
+      'Integrated OpenTopoData SRTM 30m batch elevation profiling with 24-hour corridor caching across routes',
+      'Computed section speed analytics and delay gain/loss metrics with midnight-crossing normalization'
+    ],
+    techStack: ['Next.js 16', 'React 19', 'TypeScript', 'MapLibre GL', 'Tailwind CSS', 'Vitest'],
+    liveLink: 'https://railradar24.onrender.com',
+    repoLink: 'https://github.com/Priyanshu6926/RailRadar24',
+    status: 'Production Live'
+  },
+  {
+    id: 2,
+    title: 'VoxCanvas — Voice-First AI Spatial Whiteboard',
+    category: 'Google Gemini AI / tldraw / WebSockets',
+    filterTag: 'ai',
+    image: '/projects/vox_canvas.webp',
+    summary: 'Accessibility-first, voice-directed digital canvas translating spoken natural language into structured spatial diagrams, mindmaps, and collaborative whiteboard nodes.',
+    highlights: [
+      'Deterministic voice-to-canvas intent translation pipelines powered by Google Gemini GenAI APIs',
+      'Embodied AI thinking cursor animating along parametric cubic Bezier curves for placement transparency',
+      'Low-latency Socket.IO room broadcasting (<120ms) and automatic IndexedDB offline persistence'
+    ],
+    techStack: ['Next.js 16', 'Google Gemini API', '@tldraw/tldraw', 'Socket.IO', 'TypeScript', 'IndexedDB'],
+    repoLink: 'https://github.com/Priyanshu6926/whiteboard',
+    status: 'Live Web App'
+  },
+  {
+    id: 3,
+    title: 'PitchXI — 3D Fantasy Cricket & Knapsack Solver',
+    category: 'React Three Fiber / Algorithmic Solvers / Prisma',
+    filterTag: 'frontend',
+    image: '/projects/pitchxi.webp',
+    summary: 'Full-stack fantasy IPL cricket platform featuring an interactive 3D WebGL cricket stadium pitch and an algorithmic Constrained Knapsack squad optimizer.',
+    highlights: [
+      'Solved NP-hard Multi-Dimensional Knapsack problem using a Greedy heuristic + Local Search Hill-Climbing (<2ms)',
+      'Built a procedural 3D cricket stadium in React Three Fiber with 11 fielding beacon HTML overlays & 2D fallback',
+      'Implemented isomorphic universal validation with atomic Prisma transactions and Socket.io standings'
+    ],
+    techStack: ['React 18', 'Three.js / R3F', 'TypeScript', 'Prisma ORM', 'Express.js', 'Socket.io'],
+    repoLink: 'https://github.com/Priyanshu6926/pitchxi',
+    status: 'Featured Case Study'
+  },
+  {
+    id: 4,
+    title: 'SupplyChainOptima — Stochastic Inventory Engine',
+    category: 'Operations Research / PuLP / Monte Carlo',
+    filterTag: 'ai',
+    image: '/projects/supply_chain.webp',
+    summary: 'Stochastic scenario planning & inventory optimization engine replacing static heuristics with linear programming and Monte Carlo simulations across 180,000+ orders.',
+    highlights: [
+      'Automated data ingestion, quality quarantining, and ABC-XYZ segmentation on 180,519 order transactions',
+      'PuLP Linear Program (HiGHS solver) with 10,000-iteration Monte Carlo simulations per SKU',
+      'Determined cost-optimal Reorder Points (ROP*) & Safety Stock under strict 95% cycle service level constraints'
+    ],
+    techStack: ['Python', 'PuLP / HiGHS', 'Monte Carlo', 'MySQL', 'Power BI', 'Pytest'],
+    repoLink: 'https://github.com/Priyanshu6926/SupplyChainOptima',
+    status: 'Featured Case Study'
+  },
+  {
+    id: 5,
     title: 'AI Interview Prep Platform',
     category: 'MERN Stack / Gemini AI API',
     filterTag: 'ai',
-    image: '/projects/ai_interview.png',
+    image: '/projects/ai_interview.webp',
     summary: 'Intelligent interview readiness portal delivering automated mock interviews, answer evaluation, score analytics, and progress tracking.',
     highlights: [
       'Engineered structured prompt pipelines with Google Gemini API for accurate feedback',
@@ -34,15 +99,15 @@ const projects: Project[] = [
     ],
     techStack: ['React.js', 'Node.js', 'Express', 'MongoDB', 'Gemini API', 'Tailwind CSS'],
     liveLink: 'https://ai-neural-systems-client.vercel.app',
-    repoLink: 'https://github.com/Priyanshu6926',
-    status: 'Live Web App'
+    repoLink: 'https://github.com/Priyanshu6926/Interview-Prep-AI',
+    status: 'Production Live'
   },
   {
-    id: 2,
+    id: 6,
     title: 'Smart Attendance Automation',
     category: 'Firebase / Realtime Cloud / JS',
     filterTag: 'fullstack',
-    image: '/projects/smart_attendance.png',
+    image: '/projects/smart_attendance.webp',
     summary: 'Cloud-backed student attendance management system simplifying student verification, attendance records, and analytics.',
     highlights: [
       'Configured Firebase realtime database schema for low-latency queries',
@@ -51,15 +116,31 @@ const projects: Project[] = [
     ],
     techStack: ['JavaScript', 'Firebase Realtime DB', 'HTML5', 'CSS3', 'Netlify'],
     liveLink: 'https://student-attendance001.netlify.app/',
-    repoLink: 'https://github.com/Priyanshu6926',
+    repoLink: 'https://github.com/Priyanshu6926/att-2.0',
     status: 'Production Live'
   },
   {
-    id: 3,
+    id: 7,
+    title: 'MediShare — Medical Surplus Rescue & Logistics',
+    category: 'React 19 / Tesseract.js OCR / QR Tracking',
+    filterTag: 'fullstack',
+    image: '/projects/medishare.webp',
+    summary: 'Full-stack SaaS medical surplus redistribution platform bridging clinics and households with healthcare NGOs via AI OCR and QR milestone tracking.',
+    highlights: [
+      'Automated medicine name, batch number, and expiry verification using Tesseract.js OCR',
+      'Algorithmic partner NGO matching scoring based on distance decay penalties and credentials',
+      'End-to-end QR code milestone logistics tracking with multi-role RBAC authorization'
+    ],
+    techStack: ['React 19', 'Tesseract.js OCR', 'Node.js', 'Express', 'Prisma', 'Tailwind CSS'],
+    repoLink: 'https://github.com/Priyanshu6926/New-project-2',
+    status: 'Live Web App'
+  },
+  {
+    id: 8,
     title: '3D Interactive Portfolio',
     category: 'Next.js 16 / Three.js / Framer Motion',
     filterTag: 'frontend',
-    image: '/projects/creative_portfolio.png',
+    image: '/projects/creative_portfolio.webp',
     summary: 'Modern software engineer portfolio featuring a 120-frame canvas sequence, interactive Three.js 3D viewport, and dark glassmorphic design.',
     highlights: [
       'Implemented high-performance canvas scrollytelling with requestAnimationFrame',
@@ -70,23 +151,6 @@ const projects: Project[] = [
     liveLink: 'https://priyanshu-shingole.vercel.app',
     repoLink: 'https://github.com/Priyanshu6926/Portfolio2',
     status: 'Portfolio App'
-  },
-  {
-    id: 4,
-    title: 'Travel & Destination Explorer',
-    category: 'Full-Stack Web Design / MongoDB',
-    filterTag: 'fullstack',
-    image: '/projects/travel_tourism.png',
-    summary: 'Tourism portal focused on destination package discovery, itinerary booking UX, and structured MongoDB data models.',
-    highlights: [
-      'Designed responsive catalog views for popular domestic and global destinations',
-      'Structured MongoDB schemas for travel packages, reviews, and bookings',
-      'Created intuitive enquiry workflow with form input validation'
-    ],
-    techStack: ['HTML5', 'CSS3', 'JavaScript', 'MongoDB', 'Express'],
-    liveLink: 'https://github.com/Priyanshu6926',
-    repoLink: 'https://github.com/Priyanshu6926',
-    status: 'Featured Case Study'
   },
 ];
 

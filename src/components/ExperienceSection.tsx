@@ -32,6 +32,21 @@ const experiences: ExperienceItem[] = [
     link: 'https://bluestock.in'
   },
   {
+    company: 'RailRadar24 — Geospatial Platform',
+    role: 'Lead Full-Stack Engineer',
+    type: 'Project Engineering',
+    duration: '2026',
+    location: 'Open Source / Production',
+    description: 'Engineered a real-time Indian Railways telemetry tracking and spatial intelligence platform.',
+    highlights: [
+      'Implemented real-time train interpolation along route polylines using WGS84 bearing calculations',
+      'Integrated OpenTopoData SRTM 30m batch elevation profiling with 24-hour route corridor caching',
+      'Developed section speed analytics and live coach rake visualization in Next.js 16 & MapLibre GL'
+    ],
+    techStack: ['Next.js 16', 'React 19', 'TypeScript', 'MapLibre GL', 'Tailwind CSS', 'Vitest'],
+    link: 'https://railradar24.onrender.com'
+  },
+  {
     company: 'AI Interview Prep System',
     role: 'Full-Stack Lead Engineer',
     type: 'Project Engineering',
